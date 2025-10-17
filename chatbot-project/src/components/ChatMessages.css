@@ -1,0 +1,17 @@
+
+.chat-messages-container{
+    flex-grow: 1;
+    margin-top: 20px;
+    overflow: scroll;
+    scrollbar-width: none;
+  }
+  
+  .welcome {
+    text-align: center;
+    color: brown;
+  }
+  
+  .loading-img {
+    height: 40px;
+    margin: -15px;
+  }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+
+      .title {
+        font-size: 25px;
+      }
+      .login-input {
+        margin-bottom: 10px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        border-width: 1px;
+        width: 200px
+      }
+
+      .login-button {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        margin-right: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      function LoginForm() {
+        const [showPassword, setShowPassword] = React.useState(false)
+        const changeShowPassword = function () {
+           setShowPassword(!showPassword)
+           console.log(showPassword);
+        }
+       
+
+        return (
+          <>
+            <div >
+              <input placeholder="Email"  className = "login-input"/>
+            </div>
+            <div >
+              <input placeholder="Password" type={showPassword?"text" : "password"} className = "login-input"/>
+              <button onClick = {changeShowPassword}>{showPassword?"Hide":"show"}</button>
+              
+            </div>
+            <button className="login-button">Login</button>
+            <button className="login-button">Sign up</button>
+          </>
+        );
+      }
+
+      function App() {
+       const [time, setTime] = React.useState(dayjs().format('HH:mm:ss')) 
+       React.useEffect(() => 
+       {const intervalId = setInterval(
+        ()=>{setTime(dayjs().format('HH:mm:ss'))
+      console.log('run code');
+      }, 
+       1000); 
+       return () => clearInterval(intervalId);
+      }, [])
+       
+        return (
+          <>
+            <p>Hello, welcome to my website</p>
+            <LoginForm />
+            <p>{time}</p>
+          </>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
