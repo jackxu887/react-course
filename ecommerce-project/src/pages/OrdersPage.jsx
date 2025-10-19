@@ -1,7 +1,7 @@
 import { Header } from "../components/Header";
 import "./OrdersPage.css";
 import { Link } from "react-router";
-import CartIcon from "../assets/images/icons/cart-icon.png";
+
 import BuyAgainIcon from "../assets/images/icons/buy-again.png";
 
 export function OrdersPage() {
