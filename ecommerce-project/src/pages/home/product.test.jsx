@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import axios from "axios";
 vi.mock("axios");
 
-describe("Prodcut component", () => {
+describe("Product component", () => {
   let product;
   let loadCart;
 
