@@ -6,14 +6,23 @@ import LogoWhite from "../assets/images/logo-white.png";
 import MobileLogoWhite from "../assets/images/mobile-logo-white.png";
 import { useState } from "react";
 
-export function Header({ cart }) {
+type Headerprops = {
+  cart: {
+    productId: string;
+    quantity: number;
+    deliverOptionId: string
+  }[]
+}
+
+
+export function Header({ cart }: Headerprops) {
   const navigate = useNavigate();
   const totalQuantity = cart.reduce((sum, cur) => sum + cur.quantity, 0);
   const [searchParams] = useSearchParams();
 
   const searchText = searchParams.get("search");
   const [search, setSearch] = useState(searchText || "");
-  const updateSearchInput = (event) => {
+  const updateSearchInput = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(event.target.value);
   };
 
@@ -45,6 +54,7 @@ export function Header({ cart }) {
         </div>
 
         <div className="right-section">
+          
           <NavLink className="orders-link header-link" to="/orders">
             <span className="orders-text">Orders</span>
           </NavLink>
